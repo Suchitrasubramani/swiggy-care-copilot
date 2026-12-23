@@ -64,3 +64,12 @@
 - Missing values: 0
 - Flagged outliers: 410
 - Unique orders: 4000
+
+## Feature engineering decisions
+
+- Distance bands: Short (up to 3 km), Medium (above 3 to 7 km), Long (above 7 km).
+- Membership encoding: Basic = 0, Silver = 1, Gold = 2.
+- Alphabetical encoding would place Gold before Silver. This would misrepresent the actual membership hierarchy.
+- Nominal categorical variables use one-hot encoding.
+- Scaling is postponed until model training so the scaler can be fitted on training data only.
+- Cleaning and segmentation statistics computed across all rows are a known simplification required by the assessment.
