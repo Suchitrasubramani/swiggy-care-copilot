@@ -51,3 +51,16 @@
 | 50%   |      18.0000 |        3.0000 |          312.0000 |                 3.7000 |            35.0000 |               49.0000 |              4.1000 |        41.0000 |               588.0000 |           13.0000 |              298.5000 |             0.0000 |
 | 75%   |      20.0000 |        5.0000 |          430.0000 |                 5.4000 |            42.0000 |               59.0000 |              4.4000 |        53.0000 |               755.0000 |           15.0000 |              355.0000 |             0.0000 |
 | max   |      23.0000 |        9.0000 |         8874.0000 |                14.0000 |            80.0000 |              290.0000 |              5.0000 |        65.0000 |              1309.0000 |           22.0000 |              963.0000 |             1.0000 |
+
+## Cleaning decisions
+
+- Removed exact duplicate rows, keeping the first occurrence.
+- Converted order_date using DD-MM-YYYY format.
+- Filled missing ratings with the median to reduce sensitivity to extreme ratings.
+- Filled missing ages with the median to reduce sensitivity to unusual ages.
+- Flagged order-value outliers rather than deleting them because expensive orders may be valid and relevant to refund risk.
+
+- Clean rows: 4000
+- Missing values: 0
+- Flagged outliers: 410
+- Unique orders: 4000
