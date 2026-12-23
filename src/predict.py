@@ -17,8 +17,10 @@ FEATURES = CONFIG["features"]
 
 
 @lru_cache(maxsize=1)
-def load_model():
-    return joblib.load(ROOT / "models/model_v2.pkl")
+def load_model(version="v2"):
+    if version not in ("v1", "v2"):
+        raise ValueError("Unknown model version")
+    return joblib.load(ROOT / f"models/model_{version}.pkl")
 
 
 def prepare_features(df):
